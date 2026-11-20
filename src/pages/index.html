@@ -1,0 +1,47 @@
+<!--{"title": "Muster: a daily sheepdog puzzle", "description": "Pen the mob in as few barks as you can. One new paddock every day, the same for everyone. Free, no sign-up, works on your phone."}-->
+<section class="game" id="game">
+  <div class="game-head">
+    <h1>Muster <span id="g-num"></span></h1>
+    <span class="day" id="g-day"></span>
+  </div>
+  <p class="late" id="g-late" hidden>Archive paddock: plays the same, but doesn't count toward your streak. <a href="/">Today's puzzle</a></p>
+  <p class="status" id="g-status" aria-live="polite">Loading today's paddock…</p>
+  <div class="board" id="g-board" role="grid" aria-label="Paddock"></div>
+  <div class="meter">
+    <span class="count">Barks <b id="g-barks">0</b> · par <span id="g-par">?</span></span>
+    <span class="pens" id="g-pens" role="img"></span>
+    <span class="buttons"><button type="button" id="g-restart">Start over</button><button type="button" class="primary" id="g-bark" disabled>Bark!</button></span>
+  </div>
+
+  <div class="done" id="g-done" hidden>
+    <h2 id="d-title"></h2>
+    <p><span class="stars" id="d-stars"></span> <span id="d-score"></span></p>
+    <p class="note" id="d-late" hidden>Archive paddocks don't change your streak.</p>
+    <div class="row">
+      <button type="button" class="primary" id="d-share">Share result</button>
+      <button type="button" id="d-watch">Watch a par route</button>
+      <button type="button" id="d-again">Play again</button>
+    </div>
+    <p class="copied" id="d-copied" aria-live="polite"></p>
+    <div class="stats">
+      <div><b id="s-played">0</b><span>played</span></div>
+      <div><b id="s-par">0%</b><span>at par</span></div>
+      <div><b id="s-streak">0</b><span>day streak</span></div>
+      <div><b id="s-best">0</b><span>best streak</span></div>
+    </div>
+    <div class="dist" id="s-dist"></div>
+    <p hidden>Next paddock in <span class="countdown" id="d-next"></span></p>
+    <p><a id="d-prev" href="/archive/">Play the day before</a> · <a href="/archive/">All past paddocks</a></p>
+  </div>
+</section>
+
+<h2>How it works</h2>
+<p>Your job is to pen all <span id="g-sheep">the</span> sheep in the yard (the fenced, sandy cells). You do it with your dog.</p>
+<ul>
+<li>Tap any empty cell to send the dog there. The game shows where each sheep would run.</li>
+<li>Tap the dog again (or press <strong>Bark!</strong>) to bark. Every sheep the dog can see in a straight line, up, down, left or right, bolts away from it until it hits the fence, a rock or another sheep.</li>
+<li>Rocks block the dog's view. A sheep that runs into the yard is penned and stays there.</li>
+<li><strong>Par</strong> is the fewest barks the job can be done in. Hit par for three stars.</li>
+</ul>
+<p>Monday's paddock is the gentlest; the weekend ones are bigger and harder. Your results, streak and stats stay on this device only. <a href="/how-to-play/">Full rules with pictures</a> · <a href="/tips/">Tips for hitting par</a></p>
+{{ad}}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3d6b2f">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v={{version}}">
+{{ads_head}}
+{{jsonld}}
+</head>
+<body data-config="{{config}}">
+<header class="site">
+  <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="30" height="30"> {{site_name}}</a>
+  <nav><a href="/how-to-play/">How to play</a><a href="/archive/">Archive</a><a href="/tips/">Tips</a></nav>
+</header>
+<main>
+{{content}}
+</main>
+<footer class="site">
+  <p>A new paddock every day at midnight, Sydney time. Same puzzle for everyone.</p>
+  <p><a href="/how-to-play/">How to play</a> · <a href="/tips/">Tips</a> · <a href="/how-puzzles-are-made/">How puzzles are made</a> · <a href="/archive/">Archive</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></p>
+  <p>© {{year}} {{owner}}</p>
+</footer>
+<script src="/assets/muster.js?v={{version}}"></script>
+<script src="/assets/app.js?v={{version}}"></script>
+{{scripts}}
+</body>
+</html>

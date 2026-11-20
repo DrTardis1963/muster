@@ -1,0 +1,35 @@
+<!--{"title": "How the puzzles are made", "description": "How each day's Muster paddock is generated, how a solver proves par is the fewest barks possible, and how difficulty rises through the week."}-->
+<h1>How the puzzles are made</h1>
+<p class="lede">No one draws the paddocks by hand. A program builds them, and a second program proves what par is.</p>
+
+<h2>1. A paddock from the day's number</h2>
+<p>Every day has a puzzle number (#1 was 1 November 2026). That number seeds a random number generator, which lays out a paddock: a small yard of one to four cells, a handful of rocks, then the sheep. The same number always gives the same paddock, which is why everyone gets the same puzzle.</p>
+
+<h2>2. A solver finds par</h2>
+<p>The solver plays every possible game, one bark at a time. From the starting paddock it tries the dog on every cell, notes where the sheep end up, then from each of those positions tries every cell again, and so on. Computer scientists call this a breadth-first search. Because it checks all one-bark games before any two-bark game, the first time it finds a paddock with no sheep left, it has found the fewest barks possible. That number is par, and the route it took is the one you see when you press <strong>Watch a par route</strong>.</p>
+<p>The search stays small because positions repeat. Two different routes that leave the sheep in the same places lead to the same puzzle, so the solver only follows each position once. A 7 by 7 paddock with four sheep has a few hundred thousand possible positions, few enough for a computer to search in about a second.</p>
+
+<h2>3. Most paddocks are thrown away</h2>
+<p>Random paddocks are often no good: some can't be finished at all, and many are finished in two barks. Each weekday has a range of par it will accept. The generator keeps trying new layouts until one fits. A Sunday puzzle usually takes a couple of hundred tries.</p>
+<table class="callout">
+<thead><tr><th>Day</th><th>Paddock</th><th>Sheep</th><th>Par</th></tr></thead>
+<tbody>
+<tr><td>Monday</td><td>6 × 6</td><td>3</td><td>3–4</td></tr>
+<tr><td>Tuesday</td><td>6 × 6</td><td>3</td><td>4–5</td></tr>
+<tr><td>Wednesday</td><td>6 × 6</td><td>3</td><td>5–6</td></tr>
+<tr><td>Thursday</td><td>6 × 6</td><td>4</td><td>5–6</td></tr>
+<tr><td>Friday</td><td>7 × 7</td><td>4</td><td>6–7</td></tr>
+<tr><td>Saturday</td><td>7 × 7</td><td>4</td><td>7–8</td></tr>
+<tr><td>Sunday</td><td>7 × 7</td><td>4</td><td>7–9</td></tr>
+</tbody>
+</table>
+<p>Par isn't the whole story. Some par-5 paddocks feel easy because the obvious first bark is the right one; others hide the trick behind a bark that seems to make things worse.</p>
+
+<h2>4. Made ahead, never changed</h2>
+<p>Puzzles are generated well in advance and stored, rather than built in your browser each morning. That way a later improvement to the generator can never change a puzzle someone has already played, and the archive stays exactly as it was.</p>
+
+<h2>5. The same rules everywhere</h2>
+<p>The game you play, the generator and the solver all use one copy of the rules. Before any puzzle goes live, an automatic check replays every stored par route with those rules and confirms it pens every sheep in exactly par barks.</p>
+
+<p><a href="/">Play today's paddock</a></p>
+{{ad}}

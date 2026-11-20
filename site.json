@@ -1,0 +1,12 @@
+{
+  "name": "Muster",
+  "tagline": "A daily sheepdog puzzle",
+  "url": "https://muster.primemoverindustries.com",
+  "contact": "hello@primemoverindustries.com",
+  "owner": "Prime Mover Industries",
+  "first_day": "2026-11-01",
+  "adsense": {
+    "client": "ca-pub-3886111503622765",
+    "enabled": false
+  }
+}
