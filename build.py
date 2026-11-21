@@ -51,13 +51,15 @@ def page_url(site, slug):
 
 
 def ad_slot(site):
-    # Empty until AdSense approves the site. Spots are kept away from the
-    # board so a tap meant for the game can't land on an ad.
-    if not site["adsense"]["enabled"]:
+    # Spots are kept away from the board so a tap meant for the game can't land
+    # on an ad. A spot needs an ad unit's slot id from AdSense ("slot" in
+    # site.json); without one it is left out and only Auto ads (head script) run.
+    ads = site["adsense"]
+    if not ads["enabled"] or not ads.get("slot"):
         return ""
-    client = site["adsense"]["client"]
     return (f'<div class="ad-slot"><ins class="adsbygoogle" style="display:block" '
-            f'data-ad-client="{client}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            f'data-ad-client="{ads["client"]}" data-ad-slot="{ads["slot"]}" '
+            f'data-ad-format="auto" data-full-width-responsive="true"></ins>'
             f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
 
 
