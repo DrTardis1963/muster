@@ -92,6 +92,10 @@ def build():
                 "applicationCategory": "GameApplication", "operatingSystem": "Any",
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"},
             }) + "</script>"
+            # Site name in Google results (supported for subdomains; markup on the home page).
+            jsonld += '<script type="application/ld+json">' + json.dumps({
+                "@context": "https://schema.org", "@type": "WebSite", "name": site["name"],
+                "alternateName": [site["url"].split("://", 1)[1]], "url": site["url"] + "/"}) + "</script>"
         body = (p["body"].replace("{{ad}}", ad_slot(site))
                 .replace("{{contact}}", site["contact"])
                 .replace("{{site_name}}", site["name"]))
